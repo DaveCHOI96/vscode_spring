@@ -1,0 +1,40 @@
+package springjpa_mtom.entity;
+
+import java.io.Serializable;
+
+import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.ForeignKey;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.SequenceGenerator;
+import javax.persistence.Table;
+import javax.persistence.UniqueConstraint;
+
+@Entity
+@Table(
+	name="ENROLLMENT", 
+	uniqueConstraints=@UniqueConstraint(name="UK_STUDENT_SUBJECT"
+	, columnNames= {"STUDENT_ID", "SUBJECT_ID"})) //복합키 설정
+//다 : 다 mapping
+public class Enrollment implements Serializable {
+	
+	public static final long serialVersionUID = 592582757252L;
+	
+	@Id
+	@SequenceGenerator(name="seq_enrollment_generator", sequenceName="SEQ_ENROLLMENT")
+	@GeneratedValue(strategy=GenerationType.SEQUENCE, generator="seq_enrollment_generator")
+	private Long id;
+	
+	//enrollment 정보는 필요할때 가져와라! LAZY
+	@ManyToOne(optional=false, fetch=FetchType.LAZY)
+	@JoinColumn(name="STUDENT_ID", foreignKey=@ForeignKey(name="FK_ENROLL_STUDENT"))
+	private Student student;
+	private Subject subject;
+	
+	
+
+} //class

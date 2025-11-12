@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+
+    <settings>
+      <setting name="logImpl" value="LOG4J2"/>
+    </settings>
+
+	<typeAliases>
+		<typeAlias type="jspboard.model.Member" alias="Member" />
+		<typeAlias type="jspboard.model.Board" alias="Board" />
+		<typeAlias type="jspboard.model.Article" alias="Article" />
+		<typeAlias type="jspboard.model.Reply" alias="Reply" />
+		<typeAlias type="jspboard.model.Afile" alias="Afile" />
+		<typeAlias type="jspboard.dto.ArticleSelectParam" alias="ArticleSelectParam" />
+		<typeAlias type="jspboard.dto.Photo" alias="Photo" />
+	</typeAliases>
+
+	<environments default="development">
+		<environment id="development">
+			<transactionManager type="JDBC" />
+			<dataSource type="JNDI">
+				<property name="data_source" value="java:comp/env/jdbc/mybatisboard"/>
+			</dataSource>
+		</environment>
+	</environments>
+	
+	<mappers>
+		<mapper resource="jspboard/conf/Member.xml" />
+		<mapper resource="jspboard/conf/Board.xml" />
+		<mapper resource="jspboard/conf/Article.xml" />
+		<mapper resource="jspboard/conf/Reply.xml" />
+		<mapper resource="jspboard/conf/Afile.xml" />
+	</mappers>
+
+</configuration>

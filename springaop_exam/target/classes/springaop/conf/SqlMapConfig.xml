@@ -1,0 +1,10 @@
+<configuration>
+  <typeAliases>
+    <typeAlias alias="Member" type="springaop.model.Member"/>
+    <typeAlias alias="Article" type="springaop.model.Article"/>
+  </typeAliases>
+  <mappers>
+    <mapper resource="springaop/conf/Member.xml"/>
+    <mapper resource="springaop/conf/Article.xml"/>
+  </mappers>
+</configuration>

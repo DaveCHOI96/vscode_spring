@@ -1,0 +1,12 @@
+package springjpa.dao.impl;
+
+import org.springframework.stereotype.Repository;
+
+import springjpa.dao.PersonDao;
+
+@Repository("personDao")
+public class PersonDaoImpl implements PersonDao {
+	
+	
+
+}

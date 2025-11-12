@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jspboard.mapper">
+
+	<select id="selectReply" parameterType="int" resultType="Reply">
+		select * from reply where rdelyn='N' and aid=#{aid} order by rid desc
+	</select>
+	
+	<insert id="insertReply" parameterType="Reply">
+		insert into reply values(seq_reply.nextval, #{rcontent}, systimestamp, 'N', #{mid}, #{aid})
+	</insert>
+	
+	<insert id="deleteReply" parameterType="int">
+		update reply set rdelyn='Y' where rid=#{rid}
+	</insert>	
+
+</mapper>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

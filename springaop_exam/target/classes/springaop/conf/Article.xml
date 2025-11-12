@@ -1,0 +1,23 @@
+<mapper namespace="article">
+
+  <select id="selectArticleList" resultType="Article"> 
+    select * from article order by aid desc 
+  </select>
+  
+  <select id="selectArticle" parameterType="int" resultType="Article">
+    select * from article where aid=#{aid} 
+  </select>
+  
+  <insert id="insertArticle" parameterType="Article"> 
+    insert into article values(seq_article.nextval, #{atitle}, #{acontent}, #{mid}) 
+  </insert>
+  
+  <update id="updateArticle" parameterType="Article">
+    update article set atitle=#{atitle}, acontent=#{acontent} where aid=#{aid} 
+  </update>
+  
+  <delete id="deleteArticle" parameterType="int">
+    delete article where aid=#{aid} 
+  </delete>
+  
+</mapper>

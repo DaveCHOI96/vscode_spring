@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;springdi_anno/src/springdi_anno/conf/applicatonContext.xml&apos; to &apos;applicationContext.xml&apos;" description="Rename resource &apos;applicatonContext.xml&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/springdi_anno/conf/applicatonContext.xml" name="applicationContext.xml" stamp="1756969004655" updateReferences="true"/>
+</session>

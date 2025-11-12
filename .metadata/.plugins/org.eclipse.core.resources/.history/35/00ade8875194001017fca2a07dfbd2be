@@ -1,0 +1,5 @@
+package springjpa_mtom.service;
+
+public interface StudentService {
+
+}

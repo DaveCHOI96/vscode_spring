@@ -1,0 +1,53 @@
+package spring_data_jpa.service.impl;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import spring_data_jpa.entity.Post;
+import spring_data_jpa.repository.PostRepository;
+import spring_data_jpa.service.PostService;
+
+@Service("postService")
+@Transactional
+public class PostServiceImpl implements PostService {
+	
+	private final PostRepository postRepository;
+	
+	public PostServiceImpl(PostRepository postRepository) {
+		this.postRepository = postRepository;
+	}
+	
+	@Transactional(readOnly=true)
+	@Override
+	public Page<Post> list(String keyword, Pageable pageable) {
+		if (keyword!=null && !keyword.isBlank()) {
+			return postRepository.findByTitleContaining(keyword, pageable);
+		} else {
+			return postRepository.findAll(pageable);
+		}
+	}
+	
+	@Transactional(readOnly=true)
+	@Override
+	public Post get(Long id) {
+		return PostService.super.get(id);
+	}
+	
+	@Override
+	public Post create(Post post) {
+		return PostService.super.create(post);
+	}
+	
+	@Override
+	public Post update(Long id, Post post) {
+		return PostService.super.update(id, post);
+	}
+	
+	@Override
+	public void delete(Long id) {
+		PostService.super.delete(id);
+	}
+
+} //class

@@ -1,0 +1,5 @@
+package springjpa_mtom.entity;
+
+public class Subject {
+
+}

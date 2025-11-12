@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+  <Resource name="jdbc/springjpa"
+            auth="Container"
+            type="javax.sql.DataSource"
+            driverClassName="oracle.jdbc.OracleDriver"
+            url="jdbc:oracle:thin:@localhost:1521:XE"
+            username="SPRINGJPA"
+            password="SPRINGJPA"
+            maxTotal="20"
+            maxIdle="5"
+            maxWaitMillis="10000"
+            validationQuery="SELECT 1 FROM DUAL"
+            factory="org.apache.tomcat.dbcp.dbcp2.BasicDataSourceFactory"/>
+</Context>

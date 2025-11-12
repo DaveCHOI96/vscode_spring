@@ -1,0 +1,14 @@
+package springjpa_mtom.service;
+
+import java.util.List;
+
+import springjpa_mtom.entity.Student;
+import springjpa_mtom.entity.Subject;
+
+public interface StudentService {
+	
+	public default List<Student> listStudent() {return null;}
+	public default List<Subject> listSubject() {return null;}
+	
+
+}

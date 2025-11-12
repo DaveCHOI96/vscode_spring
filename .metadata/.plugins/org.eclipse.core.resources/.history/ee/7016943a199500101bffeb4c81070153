@@ -1,0 +1,21 @@
+package spring_data_jpa.util;
+
+import java.time.LocalDateTime;
+
+import spring_data_jpa.entity.Post;
+import spring_data_jpa.service.PostService;
+import spring_data_jpa.service.impl.PostServiceImpl;
+
+public class DataInsert {
+	
+	private static PostService postService = new PostServiceImpl();
+	
+	public static void main(String[] args) {
+		
+		for (int i=10; i<756; i++) {
+			Post post = new Post(Long.valueOf(i), "제목"+i, "내용"+i, LocalDateTime.now(), LocalDateTime.now());
+			System.out.println(postService.create(post));
+		}
+	}
+
+}

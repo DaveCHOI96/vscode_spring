@@ -1,0 +1,5 @@
+package spring_data_jpa.service.impl;
+
+public class PostServiceImpl {
+
+}

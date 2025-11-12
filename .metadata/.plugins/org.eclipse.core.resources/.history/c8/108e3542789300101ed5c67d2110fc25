@@ -1,0 +1,76 @@
+package springjpa.dao.impl;
+
+import java.util.List;
+
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
+import javax.transaction.TransactionManager;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
+import org.springframework.stereotype.Repository;
+import org.springframework.test.context.ContextConfiguration;
+
+import springjpa.dao.PersonDao;
+import springjpa.entity.Person;
+
+@Repository("personDao")
+@ContextConfiguration("classpath:springjpa/conf/applicationContext.xml")
+public class PersonDaoImpl implements PersonDao {
+	
+	@Autowired
+	private ApplicationContext context;
+	
+	@PersistenceContext
+	private EntityManager em;
+	
+	private TransactionManager tm;
+	
+	public PersonDaoImpl() {
+		tm = (TransactionManager)context.getBean("transactionManager");
+	}
+	
+	@Override
+	public List<Person> getPersonList() {
+		String jpql = "from Person order by pid desc";
+		return em.createQuery(jpql).getResultList();
+	}
+	
+	@Override
+	public Person getPerson(int pid) {
+		return em.find(Person.class, pid);
+	}
+	
+	@Override
+	public int insertPerson(Person person) {
+		try {
+			tm.begin();
+			em.persist(person);
+			tm.commit();
+			return 1;
+		} catch (Exception ex) {
+			try {
+			tm.rollback();
+			ex.printStackTrace();
+			} catch (Exception ex2){
+				ex2.printStackTrace();
+				return 0;
+			}
+		}
+	}
+	
+	@Override
+	public int updatePerson(Person person) {
+		em.merge(person);
+		return 1;
+	}
+	
+	@Override
+	public int deletePerson(int pid) {
+		Person person = getPerson(pid);
+		em.remove(person);
+		return 1;
+	}
+	
+
+}

@@ -1,0 +1,38 @@
+package springjpa.test;
+
+import static org.junit.Assert.assertTrue;
+
+import java.util.Date;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
+import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
+
+import springjpa.entity.Person;
+import springjpa.service.PersonService;
+
+@RunWith(SpringJUnit4ClassRunner.class)
+@ContextConfiguration("classpath:springjpa/conf/applicationContext.xml")
+public class PersonTest {
+	
+	@Autowired
+	private ApplicationContext context;
+	
+	@Autowired
+	private PersonService personService;
+	
+	@Test
+	public void insertPerson() {
+		Person person = (Person)context.getBean("person");
+		person.setPname("홍길동");
+		person.setPage(20);
+		person.setPregdate(new Date());
+		int result = personService.insertPerson(person);
+		assertTrue(result>0);
+		
+	}
+
+}

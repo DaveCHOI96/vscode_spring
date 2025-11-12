@@ -1,0 +1,23 @@
+package springjpa_mtom.entity;
+
+import java.io.Serializable;
+
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.SequenceGenerator;
+import javax.persistence.Table;
+
+@Entity
+@Table(name = "STUDENT")
+public class Student implements Serializable {
+	
+	public static final long serialVersionUID = 5836368524234L;
+	
+	@Id
+	@SequenceGenerator(name="seq_student_generator", sequenceName="SEQ_STUDENT")
+	@GeneratedValue(strategy=GenerationType.SEQUENCE, generator="seq_student_generator")
+	private Long id;
+
+} //class

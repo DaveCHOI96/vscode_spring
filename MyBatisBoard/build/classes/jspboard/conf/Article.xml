@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jspboard.mapper">
+
+	<insert id="insertArticle" parameterType="Article">
+		insert into article values(#{aid}, #{atitle}, #{acontent}, systimestamp, 0, 0, 'N', #{mid}, #{bid})
+	</insert>
+
+	<select id="selectArticle" parameterType="ArticleSelectParam" resultType="Article">
+	<if test="isLatest==true">SELECT * FROM (</if>
+		SELECT *
+		FROM (
+			SELECT BA.*, ROWNUM RN
+			FROM (
+				SELECT A.AID, A.ATITLE, A.ACONTENT, A.AREGDATE, A.ACOUNT,
+					A.AFCOUNT, A.ADELYN, A.MID, A.BID, B.BNAME
+				FROM BOARD B, ARTICLE A
+				WHERE B.BID = A.BID AND A.ADELYN='N'
+ 				<if test="bid!=0">
+ 					AND A.BID=#{bid}
+ 				</if>
+ 				<if test="searchWord!=''">
+ 					AND (A.ATITLE LIKE '%'||#{searchWord}||'%'
+ 						OR A.ACONTENT LIKE '%'||#{searchWord}||'%')
+ 				</if>				
+				ORDER BY a.aid DESC
+			) BA
+		 	WHERE ROWNUM &lt;= #{endRownum}
+		)
+		WHERE RN >= #{startRownum}
+		ORDER BY RN
+	<if test="isLatest==true">) WHERE ROWNUM&lt;=#{latestArticleLimit}</if>			
+	</select>
+	
+	<select id="selectArticleByAid" parameterType="int" resultType="Article">
+		select *
+		from board b, article a
+		where b.bid = a.bid and a.aid=#{aid} and a.adelyn='N'
+	</select>
+	
+	<update id="updateArticle" parameterType="Article">
+		update article set atitle=#{atitle}, acontent=#{acontent}, bid=#{bid} where aid=#{aid}
+	</update>
+	
+	<delete id="deleteArticle" parameterType="int">
+		update article set adelyn='Y' where aid=#{aid}
+	</delete>
+	
+	<select id="getNextAid" resultType="int">
+		select seq_article.nextval nextaid from dual
+	</select>	
+	
+	<select id="getTotalArticleCount" parameterType="string" resultType="int">
+		select count(*) cnt 
+		from article 
+		where adelyn='N'
+		<if test="whereQuery!=''">${whereQuery}</if>
+	</select>
+	
+	<select id="getLatestPhotoList" parameterType="int" resultType="Photo">
+		SELECT *
+		FROM (
+	      SELECT a.aid, a.bid, af.afsfname
+	      FROM article a, afile af
+	      WHERE a.aid = af.aid
+	        AND a.adelyn != 'Y'
+	        AND af.afdelyn != 'Y'
+	        AND LOWER(TRIM(af.afcontenttype)) LIKE 'image/%'
+	      ORDER BY af.afid DESC
+	    ) 
+	    WHERE rownum&lt;=#{latestPhotoLimit}
+	</select>		
+
+</mapper>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

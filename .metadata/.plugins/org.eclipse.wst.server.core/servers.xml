@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<servers>
+  <server auto-publish-setting="2" auto-publish-time="1" configuration-id="/Servers/Tomcat v9.0 Server at localhost-config" deployDir="wtpwebapps" hostname="localhost" id="Tomcat v9.0 Server at localhost" name="springmvc1-server" runtime-id="springmvc1-server-runtime" server-type="org.eclipse.jst.server.tomcat.90" server-type-id="org.eclipse.jst.server.tomcat.90" start-timeout="45" stop-timeout="15" testEnvironment="true" timestamp="6">
+    <list key="modules" value0="springmvc2::org.eclipse.jst.jee.server:springmvc2::jst.web::4.0"/>
+  </server>
+  <server auto-publish-setting="2" auto-publish-time="1" configuration-id="/Servers/springmvc3-server-runtime at localhost-config" deployDir="wtpwebapps" hostname="localhost" id="springmvc3-server-runtime at localhost" name="springmvc3-server-runtime at localhost" runtime-id="springmvc3-server-runtime" server-type="org.eclipse.jst.server.tomcat.90" server-type-id="org.eclipse.jst.server.tomcat.90" start-timeout="45" stop-timeout="15" testEnvironment="true" timestamp="2">
+    <list key="modules" value0="springmvc3::org.eclipse.jst.jee.server:springmvc3::jst.web::4.0"/>
+  </server>
+  <server auto-publish-setting="2" auto-publish-time="1" configuration-id="/Servers/Tomcat v9.0 Server at localhost (2)-config" deployDir="wtpwebapps" hostname="localhost" id="Tomcat v9.0 Server at localhost (2)" name="springmvc3_client-server" runtime-id="springmvc3_client-server-runtime" server-type="org.eclipse.jst.server.tomcat.90" server-type-id="org.eclipse.jst.server.tomcat.90" start-timeout="45" stop-timeout="15" testEnvironment="true" timestamp="4">
+    <list key="modules" value0="springmvc3_client::org.eclipse.jst.jee.server:springmvc3_client::jst.web::4.0"/>
+  </server>
+  <server auto-publish-setting="2" auto-publish-time="1" configuration-id="/Servers/Tomcat v9.0 Server at localhost (3)-config" deployDir="wtpwebapps" hostname="localhost" id="Tomcat v9.0 Server at localhost (3)" name="springjpa_mtom-server" runtime-id="springjpa_mtom-server-runtime" server-type="org.eclipse.jst.server.tomcat.90" server-type-id="org.eclipse.jst.server.tomcat.90" start-timeout="45" stop-timeout="15" testEnvironment="true" timestamp="2">
+    <list key="modules" value0="springjpa_mtom::org.eclipse.jst.jee.server:springjpa_mtom::jst.web::4.0"/>
+  </server>
+  <server auto-publish-setting="2" auto-publish-time="1" configuration-id="/Servers/spring_data_jpa-server-config" deployDir="wtpwebapps" hostname="localhost" id="Tomcat v9.0 Server at localhost (4)" name="spring_data_jpa-server" runtime-id="spring_data_jpa-server-runtime" server-type="org.eclipse.jst.server.tomcat.90" server-type-id="org.eclipse.jst.server.tomcat.90" start-timeout="45" stop-timeout="15" testEnvironment="true" timestamp="4">
+    <list key="modules" value0="spring_data_jpa::org.eclipse.jst.jee.server:spring_data_jpa::jst.web::4.0"/>
+  </server>
+</servers>

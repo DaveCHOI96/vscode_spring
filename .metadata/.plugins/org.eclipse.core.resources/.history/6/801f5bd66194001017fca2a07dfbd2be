@@ -1,0 +1,9 @@
+package springjpa_mtom.repo;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import springjpa_mtom.entity.Student;
+
+public interface StudentRepository extends JpaRepository<Student,Long> {
+
+}

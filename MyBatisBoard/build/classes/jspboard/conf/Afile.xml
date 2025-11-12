@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jspboard.mapper">
+
+	<select id="selectAfile" parameterType="int" resultType="Afile">
+		select * from afile where aid=#{aid} order by afid desc
+	</select>
+	
+	<select id="getAfile" parameterType="int" resultType="Afile">
+		select * from afile where afid=#{afid}
+	</select>
+	
+	<insert id="insertAfile" parameterType="Afile">
+		insert into afile values(seq_afile.nextval, #{afsfname}, #{afcfname}, #{afcontenttype}, systimestamp, 'N', #{mid}, #{aid})
+	</insert>
+	
+	<insert id="deleteAfile" parameterType="int">
+		delete afile where afid=#{afid}
+	</insert>	
+
+</mapper>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

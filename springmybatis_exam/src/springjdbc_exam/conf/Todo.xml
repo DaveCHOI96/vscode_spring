@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="todo">
+ 
+   <select id="selectListTodo" resultType="Todo">
+     select * fromm todo order by todoid desc
+   </select>
+   
+   <select id="getTodo" parameterType="int" resultType="Todo">
+     select * from todo where todoid=#{todoid}
+   </select>
+   
+   <insert id="insertTodo" parameterType="Todo">
+     insert into todo values(seq_todo.nextval, #{todocontent}, systimestamp, 'N')
+   </insert>
+   
+   <update id="updateTodo" parameterType="Todo">
+     update todo set todocontent=#{todocontent}, todocomplated='Y' where todoid=#{todoid}
+   </update>
+   
+   <delete id="deleteTodo" parameterType="int">
+     delete todo where todoid=#{todoid}
+   </delete>
+
+</mapper>

@@ -1,0 +1,30 @@
+package springjpa_mtom.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import springjpa_mtom.service.StudentService;
+
+@Controller
+public class StudentController {
+	
+	@Autowired
+	private StudentService studentService;
+	
+	@GetMapping("/")
+	public String index(Model model) {
+		model.addAttribute("students", studentService.listStudent());
+		model.addAttribute("subjects", studentService.listSubject());
+		model.addAttribute("enrollments", studentService.listEnrollment());
+		return "index";
+	}
+	
+	@GetMapping("/students")
+	public String students(Model model) {
+		model.addAttribute("students", studentService.listStudent());
+		model.addAttribute("subjects", studentService.listSubject());
+		return "students";
+	}
+} //class

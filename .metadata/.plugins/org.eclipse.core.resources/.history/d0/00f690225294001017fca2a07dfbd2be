@@ -1,0 +1,5 @@
+package springjpa_mtom.service.impl;
+
+public class StudentServiceImpl {
+
+}

@@ -1,0 +1,45 @@
+package springjpa.dao.impl;
+
+import java.util.List;
+
+import org.springframework.stereotype.Repository;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import springjpa.dao.PersonDao;
+import springjpa.entity.Person;
+
+@Repository("personDao")
+public class PersonDaoImpl implements PersonDao {
+	
+	@PersistenceContext
+	private EntityManager em;
+	
+	@Override
+	public List<Person> getPersonList() {
+		String jpql = "from Person order by pid desc";
+		return em.createQuery(jpql).getResultList();
+	}
+	
+	@Override
+	public Person getPerson(int pid) {
+		return PersonDao.super.getPerson(pid);
+	}
+	
+	@Override
+	public int insertPerson(Person person) {
+		return PersonDao.super.insertPerson(person);
+	}
+	
+	@Override
+	public int updatePerson(Person person) {
+		return PersonDao.super.updatePerson(person);
+	}
+	
+	@Override
+	public int deletePerson(int pid) {
+		return PersonDao.super.deletePerson(pid);
+	}
+	
+
+}

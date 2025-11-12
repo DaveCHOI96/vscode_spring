@@ -1,0 +1,13 @@
+package springjpa.service;
+
+import java.util.List;
+
+import springjpa.entity.Person;
+
+public interface PersonSerivce {
+	
+	public default List<Person> getPersonList() {return null;}
+	
+	public default Person getPerson() {return null;}
+
+}

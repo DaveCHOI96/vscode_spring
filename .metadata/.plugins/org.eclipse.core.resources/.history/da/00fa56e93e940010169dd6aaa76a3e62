@@ -1,0 +1,16 @@
+package springjpa_mtom.entity;
+
+import java.io.Serializable;
+
+import javax.persistence.Entity;
+import javax.persistence.Table;
+
+@Entity
+@Table(name = "STUDENT")
+public class Student implements Serializable {
+	
+	public static final long serialVersionUID = 5836368524234L;
+	
+	
+
+}

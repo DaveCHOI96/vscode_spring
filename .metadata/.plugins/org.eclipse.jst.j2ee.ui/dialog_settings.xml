@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<list key="MRU_RUNTIME_STORE">
+		<item value="spring_data_jpa-server-runtime"/>
+		<item value="springjpa_mtom-server-runtime"/>
+		<item value="springmvc3_client-server-runtime"/>
+		<item value="springmvc1-server-runtime"/>
+	</list>
+</section>

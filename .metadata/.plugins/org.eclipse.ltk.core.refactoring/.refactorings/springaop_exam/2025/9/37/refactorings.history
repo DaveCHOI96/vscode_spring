@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename package &apos;springaop_exam.conf&apos; to &apos;springaop.conf&apos;&#x0D;&#x0A;- Original project: &apos;springaop_exam&apos;&#x0D;&#x0A;- Original element: &apos;springaop_exam/src/springaop_exam.conf&apos;&#x0D;&#x0A;- Renamed element: &apos;springaop_exam/src/springaop.conf&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename package &apos;springaop_exam.conf&apos;" flags="589830" hierarchical="false" id="org.eclipse.jdt.ui.rename.package" input="/src=/optional=/true=/=/maven.pomderived=/true=/&lt;springaop_exam.conf" name="springaop.conf" qualified="false" references="true" stamp="1757399623804" textual="false" version="1.0"/>
+</session>

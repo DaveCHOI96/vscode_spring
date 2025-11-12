@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>insertPersonForm</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script defer src="/js/person.js"></script>
+</head>
+<body>
+<h1>PERSON <span id="insertSpan">등록</span></h1>
+<table>
+  <tbody>
+    <tr>
+      <td>번호</td><td id="pidTd"><input type="text" name="pid"></td>
+     </tr>
+     <tr>
+      <td>이름</td><td><input type="text" name="name"></td>
+     </tr>
+     <tr>
+      <td>나이</td><td><input type="text" name="age"></td>
+    </tr>
+  </tbody>
+</table>
+<p>
+ <input type="button" value="목록" onclick="location.href='/html/listPerson.html';">&nbsp;
+ <input type="button" id="insertBtn" value="등록" onclick="insertPerson();">
+</p>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const isEdit = params.get("isEdit");
+if (isEdit=='Y') {
+	$("#insertSpan").text('수정');
+	$("#insertBtn").val('수정');
+	axios.get('http://localhost:8888/person/'+params.get("pid"))
+    .then(function(response) {
+       const person = response.data;
+       $("#pidTd").text(person.pid);
+       $("input[name='name']").val(person.name);
+       $("input[age='age']").val(person.age);
+       $("#insertBtn").attr("onclick", "updatePersonProc("+ pserson.pid +");");
+    });
+}
+</script>
+
+</body>
+</html>

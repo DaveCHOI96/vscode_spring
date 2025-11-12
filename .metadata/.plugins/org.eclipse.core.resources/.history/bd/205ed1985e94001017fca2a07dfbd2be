@@ -1,0 +1,5 @@
+package springjpa_mtom.controller;
+
+public class StudentController {
+
+}
